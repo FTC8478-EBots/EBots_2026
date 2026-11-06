@@ -29,11 +29,21 @@
 
 package org.firstinspires.ftc.robotcontroller.external.samples;
 
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+
 
 /*
  * This file contains an example of a Linear "OpMode".
@@ -53,7 +63,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  *
  * 1) Axial:    Driving forward and backward               Left-joystick Forward/Backward
  * 2) Lateral:  Strafing right and left                     Left-joystick Right and Left
- * 3) Yaw:      Rotating Clockwise and counter clockwise    Right-joystick Right and Left
+ * 3) Yaw:      Rotating Clockwise and counter-clockwise    Right-joystick Right and Left
  *
  * This code is written assuming that the right-side motors need to be reversed for the robot to drive forward.
  * When you first test your robot, if it moves backward when you push the left stick forward, then you must flip
@@ -67,12 +77,17 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 @Disabled
 public class BasicOmniOpMode_Linear extends LinearOpMode {
 
+
     // Declare OpMode members for each of the 4 motors.
     private ElapsedTime runtime = new ElapsedTime();
     private DcMotor frontLeftDrive = null;
     private DcMotor backLeftDrive = null;
     private DcMotor frontRightDrive = null;
     private DcMotor backRightDrive = null;
+    private Follower follower;
+    private Limelight3A limelight;
+    private IMU imu;
+    private final double METERS_TO_INCHES=39.3701;
 
     @Override
     public void runOpMode() {
@@ -83,6 +98,43 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "back_left_drive");
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
+
+        follower = new Follower(hardwareMap);
+        imu = hardwareMap.get(IMU.class,"imu");
+        IMU.Parameters parameters=new IMU.Parameters(new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.UP,
+                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
+        ));
+        imu.initialize(parameters);
+        limelight =  hardwareMap.get(Limelight3A.class,"limelight");
+        limelight.setPollRateHz(100);
+        limelight.pipelineSwitch(0);
+        limelight.start();
+        Pose startPose = new Pose(12,12,0);
+        //follower.setStartingPose(startPose);
+        follower.update();
+        double robotYaw = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.DEGREES);
+        limelight.updateRobotOrientation(robotYaw);
+        LLResult result = limelight.getLatestResult();
+        if(result != null && result.isValid()) {
+            Pose3D botpose = result.getBotpose_MT2();
+            if (result.getTa()>0 && botpose != null) {
+                double visionX = botpose.getPosition().x * METERS_TO_INCHES;
+                double visionY = botpose.getPosition().y * METERS_TO_INCHES;
+                double visionHeading = Math.toRadians(robotYaw);
+                Pose correctedPose = new Pose (visionX,visionY,visionHeading);
+                follower.setPose(correctedPose);
+                telemetry.addData("Vision Update ","Applied");
+                telemetry.addData("Vison X is ",visionX );
+                telemetry.addData("Vison Y is ",visionY );
+                Pose currentPose = follower.getPose();
+                telemetry.addData("Robot X is ",currentPose.getY());
+                telemetry.addData("Robot Y is ",currentPose.getY());
+                telemetry.addData("Robot Heading is ",Math.toDegrees(currentPose.getHeading()));
+
+            }
+        }
+
 
         // ########################################################################################
         // !!!            IMPORTANT Drive Information. Test your motor directions.            !!!!!
@@ -163,5 +215,6 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
             telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
             telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
             telemetry.update();
+
         }
     }}

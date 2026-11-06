@@ -78,7 +78,7 @@ private Timer pathTimer, opModeTimer;
     @Override
     public void loop(){
         follower.update();
-        startPathUpdate();;
+        startPathUpdate();
 
         telemetry.addData("path state",pathState.toString());
         telemetry.addData("x",follower.getPose().getX());
