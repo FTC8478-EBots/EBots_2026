@@ -36,7 +36,8 @@ public class Launch {
     double F=2.63;
     double P=330.0;
     public static boolean LAUNCH_MOTOR_ON;
-    public static int LAUNCH_VELOCITY = 1220;
+    public static int LAUNCH_VELOCITY = 1180;
+    // 25901 wants 1160 as the set point :)
     public static boolean LAUNCH_AT_VELOCITY;
     public static final int LAUNCH_INCREMENT=20;
     public static double TURN_OFF_TIME = 10.0;
@@ -76,7 +77,8 @@ public class Launch {
         return sequential(
          instant (() ->launchMotor.setVelocity(LAUNCH_VELOCITY)),
                 waitUntil(() ->isFast()),
-                instant(() ->robot.intake.intakeMotor.setVelocity(Intake.INTAKE_VELOCITY)),
+                waitMs(500),
+                instant(() ->robot.intake.enable()),
 
                 instant (() ->launchServo.setPosition(LAUNCH_POSTION)),
                 //wait until Velocity = LAUNCH_VELOCITY
@@ -84,7 +86,7 @@ public class Launch {
             //    waitUntil(currentVelocity>LAUNCH_VELOCITY),
                 waitMs(5000),
                 instant(() ->  launchServo.setPosition(STOW_POSTION)),
-                instant(() ->robot.intake.intakeMotor.setVelocity(0)),
+                instant(() ->robot.intake.disable()),
 
                 instant(() -> launchMotor.setVelocity(0)));
 //https://pedropathing.com/docs/ivy/creating-opmodes

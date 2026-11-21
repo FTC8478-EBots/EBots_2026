@@ -3,28 +3,25 @@ import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import org.firstinspires.ftc.teamcode.RobotHardware;
-import org.firstinspires.ftc.teamcode.paths.FARSIDEADDITION;
+import org.firstinspires.ftc.teamcode.paths.HiveDownAdditionDN;
+import org.firstinspires.ftc.teamcode.paths.HiveUpAdditionDN;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launch;
 
 
-import java.util.List;
-
-
-@Autonomous(name="FINALAutonRight DN", preselectTeleOp="TestTeleop")
-public class DinonuggetsFARSIDE extends  OpMode {
+@Autonomous(name="HiveUp", preselectTeleOp="TestTeleop")
+public class HiveUpDN extends  OpMode {
 
     RobotHardware robot;
     Follower follower;
@@ -34,7 +31,7 @@ public class DinonuggetsFARSIDE extends  OpMode {
     );
     Launch launcher;
     private final PoseFactory poseFactory = PoseFactory.degrees();
-    FARSIDEADDITION autoAttempt4 = new FARSIDEADDITION();
+    HiveUpAdditionDN autoAttempt4 = new HiveUpAdditionDN();
 
     private final Command autoRoutine() {
 
@@ -45,8 +42,10 @@ public class DinonuggetsFARSIDE extends  OpMode {
                 robot.launch.AutoLaunch(),
                 follow(follower, autoAttempt4.path_1()),
                 follow(follower, autoAttempt4.path_2()),
-                follow(follower, autoAttempt4.path_3())
-
+                instant(() ->robot.intake.enable()),
+                follow(follower, autoAttempt4.path_3()),
+                follow(follower, autoAttempt4.path_4()),
+                instant(() ->robot.intake.disable())
                // waitMs(1200),
                 // Add mechanism commands here.
                 //follow(follower, park())
@@ -121,7 +120,7 @@ public class DinonuggetsFARSIDE extends  OpMode {
 
             telemetry.update();
         }
-// Noah also has a pet fish named rumtumtumtum who is 444 (i saw this luka :) )
+
 }
 */
 

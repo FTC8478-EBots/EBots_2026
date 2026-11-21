@@ -17,7 +17,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 
-@Autonomous
+//@Autonomous
 public class AutonomousTestCode extends OpMode {
     private Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();

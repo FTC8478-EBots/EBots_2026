@@ -13,9 +13,10 @@ public class Intake {
     public static boolean INTAKE_MOTOR_ON;
     public static double TURN_OFF_INTAKE_TIME = 10.0;
     //ElapsedTime intakeTimer;
-    DcMotorEx intakeMotor;
+    private DcMotorEx intakeMotor;
     Gamepad gamepad;
-    public static double INTAKE_VELOCITY = 1220;
+    private static double INTAKE_VELOCITY = 1220;
+    public static double REVERSE_INTAKE_VELOCITY = -1220;
     public Intake(HardwareMap hardwareMap, Gamepad gamepad, Telemetry telemetry) {
         intakeMotor = hardwareMap.get(DcMotorEx.class, "intake");
         this.gamepad = gamepad;
@@ -28,9 +29,13 @@ public class Intake {
             intakeMotor.setVelocity(INTAKE_VELOCITY);
             INTAKE_MOTOR_ON = true;
          //   intakeTimer.reset();
+        } else if (gamepad.left_trigger_pressed) {
+            intakeMotor.setVelocity(REVERSE_INTAKE_VELOCITY);
+            INTAKE_MOTOR_ON = true;
         } else if (gamepad.cross) {
             intakeMotor.setVelocity(0);
         }
+
     }
     public void intakeMotorOnMotorOff() {
         RobotHardware robot=RobotHardware.getRobot();
@@ -41,5 +46,11 @@ public class Intake {
                 INTAKE_MOTOR_ON = false;
             }
         }
+    }
+    public void enable(){
+        intakeMotor.setVelocity(INTAKE_VELOCITY);
+    }
+    public void disable(){
+        intakeMotor.setVelocity(0.0);
     }
 }
