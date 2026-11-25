@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.instant;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -38,15 +39,18 @@ public class HiveUpDN extends  OpMode {
         return sequential(
 
                //  waitMs(robot.autonDelay),
-              //  robot.launch.setVelocity(LAUNCH_VELOCITY),
                 robot.launch.AutoLaunch(),
                 follow(follower, autoAttempt4.path_1()),
                 follow(follower, autoAttempt4.path_2()),
                 instant(() ->robot.intake.enable()),
-                follow(follower, autoAttempt4.path_3()),
+               // follow(follower, autoAttempt4.path_3()),
+                instant(()->follower.manual(.5,.1,0)),
+                waitMs(1000),
+                instant(() ->robot.intake.disable()),
+                instant(()->follower.manual(0,0,0)),
                 follow(follower, autoAttempt4.path_4()),
                 instant(() ->robot.intake.disable())
-               // waitMs(1200),
+
                 // Add mechanism commands here.
                 //follow(follower, park())
         );
