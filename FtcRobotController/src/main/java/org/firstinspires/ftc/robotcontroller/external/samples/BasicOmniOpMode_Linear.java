@@ -99,17 +99,17 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
         frontRightDrive = hardwareMap.get(DcMotor.class, "front_right_drive");
         backRightDrive = hardwareMap.get(DcMotor.class, "back_right_drive");
 
-        follower = new Follower(hardwareMap);
+        //follower = new Follower(hardwareMap);
         imu = hardwareMap.get(IMU.class,"imu");
         IMU.Parameters parameters=new IMU.Parameters(new RevHubOrientationOnRobot(
                 RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
         ));
         imu.initialize(parameters);
-        limelight =  hardwareMap.get(Limelight3A.class,"limelight");
-        limelight.setPollRateHz(100);
+        //limelight =  hardwareMap.get(Limelight3A.class,"limelight");
+        /*limelight.setPollRateHz(100);
         limelight.pipelineSwitch(0);
-        limelight.start();
+        limelight.start();*/
         Pose startPose = new Pose(12,12,0);
         //follower.setStartingPose(startPose);
         follower.update();
@@ -127,10 +127,10 @@ public class BasicOmniOpMode_Linear extends LinearOpMode {
                 telemetry.addData("Vision Update ","Applied");
                 telemetry.addData("Vison X is ",visionX );
                 telemetry.addData("Vison Y is ",visionY );
-                Pose currentPose = follower.getPose();
+               /* Pose currentPose = follower.getPose();
                 telemetry.addData("Robot X is ",currentPose.getY());
                 telemetry.addData("Robot Y is ",currentPose.getY());
-                telemetry.addData("Robot Heading is ",Math.toDegrees(currentPose.getHeading()));
+                telemetry.addData("Robot Heading is ",Math.toDegrees(currentPose.getHeading()));*/
 
             }
         }

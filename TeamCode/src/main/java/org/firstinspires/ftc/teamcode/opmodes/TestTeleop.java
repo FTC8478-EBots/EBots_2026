@@ -45,6 +45,7 @@ public class TestTeleop extends OpMode    {
 
     RobotHardware robot;
     private Follower follower;
+    final static double ALIGN_SPEED = -0.03;
     //private Limelight3A limelight;
 
 
@@ -86,11 +87,12 @@ public class TestTeleop extends OpMode    {
             //stateTimer.reset();
         //}
       //mechanismTimer.reset();
-
+        //Code below auto aligns with hive
+        double rotation = gamepad1.square ? robot.limelight.getRotation() * ALIGN_SPEED :-gamepad1.right_stick_x;
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
                 -gamepad1.left_stick_x,
-                -gamepad1.right_stick_x,
+                rotation,
                 follower.pose().heading()
         );
         if (gamepad1.right_bumper && gamepad1.left_bumper){
@@ -152,9 +154,13 @@ public class TestTeleop extends OpMode    {
             telemetry.addData("Limelight", "No data available");
         }
 */
+        robot.limelight.updateTelemetry();
+        telemetry.addData(" Target Size ",robot.limelight.getDistance());
+        telemetry.addData(" Target Rotation ",robot.limelight.getRotation());
         telemetry.update();
     }
-// Noah has a pet fish named rumtumtum who is 4
+// Noah has a pet fish named Rumtumtum who is 4444
+
 
 
 }

@@ -31,19 +31,14 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
 TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
 THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
-package org.firstinspires.ftc.teamcode.opmodes;
+package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.LLStatus;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
-import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
-
-import java.util.List;
 
 /*
  * This OpMode illustrates how to use the Limelight3A Vision Sensor.
@@ -74,14 +69,12 @@ public class SensorLimelight3A extends LinearOpMode {
     private Limelight3A limelight;
 
     @Override
-    public void runOpMode() throws InterruptedException
-    {
+    public void runOpMode() throws InterruptedException {
+
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
-
         telemetry.setMsTransmissionInterval(11);
-
+        limelight.setPollRateHz(100);
         limelight.pipelineSwitch(0);
-
         /*
          * Starts polling for data.  If you neglect to call start(), getLatestResult() will return null.
          */
@@ -93,17 +86,36 @@ public class SensorLimelight3A extends LinearOpMode {
 
         while (opModeIsActive()) {
             LLStatus status = limelight.getStatus();
-            telemetry.addData("Name", "%s",
-                    status.getName());
-            telemetry.addData("LL", "Temp: %.1fC, CPU: %.1f%%, FPS: %d",
-                    status.getTemp(), status.getCpu(),(int)status.getFps());
-            telemetry.addData("Pipeline", "Index: %d, Type: %s",
-                    status.getPipelineIndex(), status.getPipelineType());
+            if (status != null) {
+                telemetry.addData("Name", "%s", status.getName());
+                telemetry.addData("LL", "Temp: %.1fC, CPU: %.1f%%, FPS: %d",
+                        status.getTemp(), status.getCpu(), (int) status.getFps());
+                telemetry.addData("Pipeline", "Index: %d, Type: %s",
+                        status.getPipelineIndex(), status.getPipelineType());
+                telemetry.addData("Health", "FPS: %d | Temp: %.LFC | CPU: %.lf%%",
+                        (int) status.getFps(), status.getTemp(), status.getCpu());
+            } else {
+                telemetry.addLine("Status: NULL (camera not responding yet)");
+            }
 
             LLResult result = limelight.getLatestResult();
-            if (result.isValid()) {
-                // Access general information
-                Pose3D botpose = result.getBotpose();
+            if (result != null && result.isValid()) {
+                telemetry.addLine("Target: VALID");
+                telemetry.addData("tx (deg)", "%.2f", result.getTx());
+                telemetry.addData("ty (deg)", "%.2f", result.getTy());
+                telemetry.addData("ta (deg)", "%.2f", result.getTa());
+                telemetry.addData("Staleness (ms)", result.getStaleness());
+            } else if (result == null) {
+                telemetry.addLine("Target: NULL (no frames received)");
+            } else {
+                telemetry.addLine("Tsrget Connected, no target in view");
+            }
+            telemetry.update();
+            limelight.stop();
+
+
+            // Access general information
+     /*           Pose3D botpose = result.getBotpose();
                 double captureLatency = result.getCaptureLatency();
                 double targetingLatency = result.getTargetingLatency();
                 double parseLatency = result.getParseLatency();
@@ -117,13 +129,11 @@ public class SensorLimelight3A extends LinearOpMode {
                 telemetry.addData("tync", result.getTyNC());
 
                 telemetry.addData("Botpose", botpose.toString());
-
                 // Access barcode results
                 List<LLResultTypes.BarcodeResult> barcodeResults = result.getBarcodeResults();
                 for (LLResultTypes.BarcodeResult br : barcodeResults) {
                     telemetry.addData("Barcode", "Data: %s", br.getData());
                 }
-
                 // Access classifier results
                 List<LLResultTypes.ClassifierResult> classifierResults = result.getClassifierResults();
                 for (LLResultTypes.ClassifierResult cr : classifierResults) {
@@ -147,13 +157,11 @@ public class SensorLimelight3A extends LinearOpMode {
                 for (LLResultTypes.ColorResult cr : colorResults) {
                     telemetry.addData("Color", "X: %.2f, Y: %.2f", cr.getTargetXDegrees(), cr.getTargetYDegrees());
                 }
-            } else {
+//            } else {
                 telemetry.addData("Limelight", "No data available");
             }
 
-            telemetry.update();
+            telemetry.update();   */
         }
-        limelight.stop();
     }
 }
-

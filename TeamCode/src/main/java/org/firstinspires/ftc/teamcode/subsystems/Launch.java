@@ -138,6 +138,7 @@ public class Launch {
         telemetry.addData("CURRENT_VELOCITY:", launchMotor.getVelocity());
         telemetry.addData("LAUNCH_VELOCITY:", LAUNCH_VELOCITY);
         telemetry.addData("VELOCITY_%:", launchMotor.getVelocity() / LAUNCH_VELOCITY);
+        telemetry.addLine("Process Gamepad");
     }
 
     private void nextPostion() {
