@@ -4,7 +4,6 @@ package org.firstinspires.ftc.teamcode;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.robot.Robot;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -16,7 +15,8 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 
 
 public class RobotHardware {
-    public Limelight3A limelight;
+    public LimeLight limelight;
+    public boolean redTeam = true;
     private RobotHardware() {
     }
     public void storeHeading(Pose p ) {
@@ -52,6 +52,8 @@ public int autonDelay = 12000;
         intake = new Intake(hardwareMap, gamepad2, telemetry);
         launchLight = new LaunchLight(hardwareMap, telemetry, "launchLight");
         liftServo = new LiftServo(hardwareMap, telemetry, "liftServo");
+        limelight =  new LimeLight(hardwareMap, telemetry, "limelight");
+        limelight.start();
         motorTimer = new ElapsedTime();
         intakeTimer = new ElapsedTime();
     }
