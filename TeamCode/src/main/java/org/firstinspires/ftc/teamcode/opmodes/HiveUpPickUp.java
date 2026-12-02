@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import static com.pedropathing.api.Paths.line;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -18,7 +19,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Launch;
 
 
-@Autonomous(name="HiveUpPickUp", preselectTeleOp="TestTeleop")
+@Autonomous(name="Simple Move3inches In Park Box", preselectTeleOp="TestTeleop")
 public class HiveUpPickUp extends  OpMode {
 
     RobotHardware robot;
@@ -37,11 +38,14 @@ public class HiveUpPickUp extends  OpMode {
 
                 //  waitMs(robot.autonDelay),
                 //  robot.launch.setVelocity(LAUNCH_VELOCITY),
-                robot.launch.AutoLaunch(),
+                //robot.launch.AutoLaunch(),
                 follow(follower, autoAttempt4.path1()),
-                follow(follower, autoAttempt4.path2()),
-                follow(follower, autoAttempt4.path3()),
-                follow(follower, autoAttempt4.path4())
+                robot.flowerServo.flowerup(),
+                waitMs(10000),
+                robot.flowerServo.flowerdown()
+                //follow(follower, autoAttempt4.path2()),
+              //  follow(follower, autoAttempt4.path3()),
+              //  follow(follower, autoAttempt4.path4())
                 // waitMs(1200),
                 // Add mechanism commands here.
                 //follow(follower, park())

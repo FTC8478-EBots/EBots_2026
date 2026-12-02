@@ -8,6 +8,7 @@ import com.qualcomm.robotcore.robot.Robot;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerServo;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launch;
 import org.firstinspires.ftc.teamcode.subsystems.LaunchLight;
@@ -40,7 +41,8 @@ public int autonDelay = 12000;
     private static RobotHardware robotHardware;
     public Launch launch;
     public LaunchLight launchLight;
-    public LiftServo liftServo;
+    //public LiftServo liftServo;
+    public FlowerServo flowerServo;
     public Intake intake;
     public ElapsedTime motorTimer;
     public ElapsedTime intakeTimer;
@@ -50,7 +52,8 @@ public int autonDelay = 12000;
         launch = new Launch(hardwareMap, gamepad2, telemetry);
         intake = new Intake(hardwareMap, gamepad2, telemetry);
         launchLight = new LaunchLight(hardwareMap, telemetry, "launchLight");
-        liftServo = new LiftServo(hardwareMap, telemetry, "liftServo");
+       // liftServo = new LiftServo(hardwareMap, telemetry, "liftServo");
+        flowerServo = new FlowerServo(hardwareMap, telemetry, "flowerServo");
         motorTimer = new ElapsedTime();
         intakeTimer = new ElapsedTime();
     }

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
 import com.qualcomm.hardware.limelightvision.LLStatus;
@@ -97,7 +98,28 @@ public class TestTeleop extends OpMode    {
 
         }
 
-        follower.manual(powers);
+        if (gamepad1.dpad_up){
+            Pose Set = new Pose(follower.pose().x(),follower.pose().y(),Math.toRadians(0));
+            follower.hold(Set);
+
+        }
+       else if (gamepad1.dpad_right){
+            Pose Set = new Pose(follower.pose().x(),follower.pose().y(),Math.toRadians(90));
+            follower.hold(Set);
+
+        }
+        else if (gamepad1.dpad_down){
+            Pose Set = new Pose(follower.pose().x(),follower.pose().y(),Math.toRadians(180));
+            follower.hold(Set);
+
+        }
+        else if (gamepad1.dpad_left){
+            Pose Set = new Pose(follower.pose().x(),follower.pose().y(),Math.toRadians(270));
+            follower.hold(Set);
+
+        }else
+
+        {follower.manual(powers);}
         follower.update();
 
 
