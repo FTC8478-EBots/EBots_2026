@@ -17,9 +17,9 @@ public class HiveUpAdditionDN {
         public final Pose start = poseFactory.of(58.8928, 8.1567, -90);
         private final Pose point1 = poseFactory.of(58.8327, 30.6065, -90.1534);
         private final Pose point2 = poseFactory.of(15, 30, -0.6983);
-        private final Pose point3 = poseFactory.of(9.18, 8.7,  97.2179); //double check this negative. 8.1003, 13.4663, 99.1861
+        private final Pose point3 = poseFactory.of(8, 13,  97.2179); //8.1003, 13.4663, 99.1861
         private final Pose point4 = poseFactory.of(15, 93, 33.7894);
-        private final Pose ControlPoint1 = poseFactory.of(52.8877, 63.776, 0);
+        private final Pose ControlPoint1 = poseFactory.of(50.8877, 63.776, 0);  //changed x 52 to 50
 
         public Path path_1() {
             return Paths.line(start, point1).tangent();

@@ -17,9 +17,10 @@ import com.pedropathing.paths.Path;
     public class NewAuton{
 
         private final PoseFactory poseFactory = PoseFactory.degrees();
-
-        public final Pose start4 = poseFactory.of(83.9812, 133.1452, 90);
-        private final Pose point1 = poseFactory.of(84.2035, 118.0412, 270);
+        public final Pose start4 = poseFactory.of(183.9812, 37.1452, 90);
+        //public final Pose start4 = poseFactory.of(83.9812, 133.1452, 90);
+        private final Pose point1 = poseFactory.of(183.9812, 40.1452, 270);
+        //private final Pose point1 = poseFactory.of(84.2035, 118.0412, 270);
         private final Pose point2 = poseFactory.of(129.1814, 118.1443, -179.8794);
         private final Pose point3 = poseFactory.of(129.1593, 133.9661, 90.0797);
         private final Pose point4 = poseFactory.of(127.3214, 47.6679, 91.143);

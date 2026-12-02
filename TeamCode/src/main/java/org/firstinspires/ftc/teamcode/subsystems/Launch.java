@@ -47,6 +47,7 @@ public class Launch {
 
     DcMotorEx launchMotor;
     Servo launchServo;
+    Servo flowerServo;
     Gamepad gamepad;
     Telemetry telemetry;
 
@@ -68,6 +69,8 @@ public class Launch {
         this.telemetry = telemetry;
 
     }
+
+
     public Command AutoLaunch(){
         // Define commands
        /* Command autoLaunch = Command.build();

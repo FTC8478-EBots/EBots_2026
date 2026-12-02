@@ -9,10 +9,12 @@ import com.pedropathing.paths.Path;
 public class HiveDownAdditionDN {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
-
-    public final Pose start1 = poseFactory.of(56, 8, 90);
-    private final Pose point1 = poseFactory.of(56, 36, 90);
-    private final Pose point2 = poseFactory.of(48.24, 39.1661, -180);
+   // public final Pose start1 = poseFactory.of(130, 10, -90);
+    //private final Pose point1 = poseFactory.of(116, 59, -90);
+    //private final Pose point2 = poseFactory.of(117, 10, -180);
+    public final Pose start1 = poseFactory.of(10, 130, -90);
+    private final Pose point1 = poseFactory.of(59, 116, -90);
+    private final Pose point2 = poseFactory.of(10, 117, -180);
     private final Pose point3 = poseFactory.of(25.26, 99.925, -99);
 
     public Path path_1() {return line(start1, point1).linear(start1,point1);

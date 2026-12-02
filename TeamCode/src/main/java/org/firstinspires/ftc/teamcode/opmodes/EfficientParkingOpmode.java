@@ -27,6 +27,12 @@ import com.pedropathing.paths.Path;
    */
 
   package org.firstinspires.ftc.teamcode.opmodes;
+
+  import static com.pedropathing.ivy.Scheduler.schedule;
+  import static com.pedropathing.ivy.commands.Commands.waitMs;
+  import static com.pedropathing.ivy.groups.Groups.sequential;
+  import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+
   import com.pedropathing.api.PoseFactory;
   import com.pedropathing.follower.Follower;
   import com.pedropathing.ivy.Command;
@@ -36,43 +42,27 @@ import com.pedropathing.paths.Path;
   import com.qualcomm.hardware.limelightvision.Limelight3A;
   import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
   import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-  import com.qualcomm.robotcore.hardware.DcMotorEx;
-  import com.qualcomm.robotcore.hardware.DcMotorSimple;
-  import com.qualcomm.robotcore.hardware.Gamepad;
-  import com.qualcomm.robotcore.hardware.HardwareMap;
-  import com.qualcomm.robotcore.hardware.Servo;
-  import com.pedropathing.drivetrain.DrivePowers;
-  import static com.pedropathing.api.Paths.line;
-  import static com.pedropathing.ivy.Scheduler.schedule;
-  import static com.pedropathing.ivy.commands.Commands.waitMs;
-  import static com.pedropathing.ivy.groups.Groups.sequential;
-  import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
-  import org.firstinspires.ftc.robotcore.external.Telemetry;
   import org.firstinspires.ftc.teamcode.RobotHardware;
-  import org.firstinspires.ftc.teamcode.paths.CLOSESIDEADDITION;
-  import org.firstinspires.ftc.teamcode.paths.FARSIDEADDITION;
+  import org.firstinspires.ftc.teamcode.paths.EfficientParking;
   import org.firstinspires.ftc.teamcode.pedro.Constants;
-  import org.firstinspires.ftc.teamcode.subsystems.Launch;
 
   import java.util.List;
 
 
-  @Autonomous(name="FINALAutonLeft DN", preselectTeleOp="TestTeleop")
-  public class DinonuggetsCLOSESIDE extends  OpMode {
+  @Autonomous(name="Still Working on EfficientParking DN", preselectTeleOp="TestTeleop")
+  public class EfficientParkingOpmode extends  OpMode {
       private Limelight3A limelight;
       RobotHardware robot;
       Follower follower;
       private final PoseFactory poseFactory = PoseFactory.degrees();
-      CLOSESIDEADDITION autoAttempt4 = new CLOSESIDEADDITION();
+      EfficientParking autoAttempt4 = new EfficientParking();
       private final Command autoRoutine () {
 
           return sequential(
                   waitMs(robot.autonDelay),
                   //robot.launch.setVelocity(LAUNCH_VELOCITY),
-                  robot.launch.AutoLaunch(),
-                  follow(follower,autoAttempt4.path_1()),
-                  follow(follower,autoAttempt4.path_2()),
+                  follow(follower,autoAttempt4.path13InchAuton()),
                  // follow(follower, autoAttempt4.path_3())
                   waitMs(1200)
                   // Add mechanism commands here.
@@ -86,7 +76,7 @@ import com.pedropathing.paths.Path;
           Scheduler.reset();
 
           follower = Constants.create(hardwareMap);
-          follower.setPose(autoAttempt4.start);
+          follower.setPose(autoAttempt4.start3);
           follower.update();
           robot.limelight = hardwareMap.get(Limelight3A.class, "limelight");
 
