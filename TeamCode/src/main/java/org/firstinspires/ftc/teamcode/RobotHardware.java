@@ -7,11 +7,12 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.subsystems.FlowerServo;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launch;
 import org.firstinspires.ftc.teamcode.subsystems.LaunchLight;
 import org.firstinspires.ftc.teamcode.subsystems.LiftServo;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
+import org.firstinspires.ftc.teamcode.subsystems.LimeLight;
 
 
 public class RobotHardware {
@@ -51,7 +52,6 @@ public int autonDelay = 12000;
         launch = new Launch(hardwareMap, gamepad2, telemetry);
         intake = new Intake(hardwareMap, gamepad2, telemetry);
         launchLight = new LaunchLight(hardwareMap, telemetry, "launchLight");
-        liftServo = new LiftServo(hardwareMap, telemetry, "liftServo");
         limelight =  new LimeLight(hardwareMap, telemetry, "limelight");
         limelight.start();
         motorTimer = new ElapsedTime();

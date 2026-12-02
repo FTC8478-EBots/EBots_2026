@@ -80,11 +80,9 @@ import com.pedropathing.paths.Path;
           follower = Constants.create(hardwareMap);
           follower.setPose(autoAttempt4.start1);
           follower.update();
-          robot.limelight = hardwareMap.get(Limelight3A.class, "limelight");
 
           telemetry.setMsTransmissionInterval(11);
 
-          robot.limelight.pipelineSwitch(0);
 
           /*
            * Starts polling for data.  If you neglect to call start(), getLatestResult() will return null.
@@ -105,37 +103,6 @@ import com.pedropathing.paths.Path;
           telemetry.addData("Y", follower.pose().y());
           telemetry.addData("Heading", Math.toDegrees(follower.pose().heading()));
           telemetry.addData("Follower Mode", follower.mode());
-          telemetry.update();
-
-
-          LLResult result = robot.limelight.getLatestResult();
-          if (result.isValid()) {
-              // Access general information
-              // Pose3D botpose = result.getBotpose();
-              double captureLatency = result.getCaptureLatency();
-              double targetingLatency = result.getTargetingLatency();
-              double parseLatency = result.getParseLatency();
-              // telemetry.addData("LL Latency", captureLatency + targetingLatency);
-              // telemetry.addData("Parse Latency", parseLatency);
-              telemetry.addData("PythonOutput", java.util.Arrays.toString(result.getPythonOutput()));
-
-              telemetry.addData("tx", result.getTx());
-              telemetry.addData("txnc", result.getTxNC());
-              telemetry.addData("ty", result.getTy());
-              telemetry.addData("tync", result.getTyNC());
-
-              // telemetry.addData("Botpose", botpose.toString());
-
-              // Access fiducial results
-              List<LLResultTypes.FiducialResult> fiducialResults = result.getFiducialResults();
-              for (LLResultTypes.FiducialResult fr : fiducialResults) {
-                  telemetry.addData("Fiducial", "ID: %d, Family: %s, X: %.2f, Y: %.2f", fr.getFiducialId(), fr.getFamily(), fr.getTargetXDegrees(), fr.getTargetYDegrees());
-              }
-
-          } else {
-              telemetry.addData("Limelight", "No data available");
-          }
-
           telemetry.update();
       }
 
